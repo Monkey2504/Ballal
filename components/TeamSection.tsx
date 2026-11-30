@@ -39,7 +39,7 @@ const TeamSection: React.FC<TeamSectionProps> = ({ language }) => {
 
   const teamMembers: TeamMember[] = [
     { name: "Thierno I. T. Diallo", role: t.role_admin, image: "https://i.imgur.com/T2LT1pB.png", email: "admin@ballal.be", color: "bg-guinea-red", bio: "Président" },
-    { name: "Bah Ibrahim", role: t.role_admin, image: "https://i.imgur.com/l3UdDov.png", email: "Ibrahim@ballal.be", color: "bg-guinea-yellow", bio: "Trésorier" },
+    { name: "Bah Ibrahim", role: t.role_admin, image: "/team/ibrahim-bah.jpg", email: "Ibrahim@ballal.be", color: "bg-guinea-yellow", bio: "Trésorier" },
     { name: "François Halleux", role: t.role_admin, image: "https://i.imgur.com/1qqkroP.png", email: "Francois@ballal.be", color: "bg-guinea-green", bio: "Secrétaire" },
     { name: "Kadiatou Sow", role: t.role_admin_f, image: "https://i.imgur.com/THTzMBW.png", email: "admin@ballal.be", color: "bg-ink", bio: "Administratrice honoraire", honorary: true },
     { name: "Cissé Abdoulaye", role: t.role_admin, image: "https://i.imgur.com/7FduSwY.png", email: "admin@ballal.be", color: "bg-ink", bio: "Administrateur honoraire", honorary: true },
