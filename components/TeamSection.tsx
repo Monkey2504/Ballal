@@ -16,6 +16,7 @@ interface TeamMember {
   email?: string;
   color: string;
   bio?: string;
+  honorary?: boolean;
 }
 
 const cardVariants = {
@@ -37,46 +38,11 @@ const TeamSection: React.FC<TeamSectionProps> = ({ language }) => {
   };
 
   const teamMembers: TeamMember[] = [
-    {
-      name: "Thierno I. T. Diallo",
-      role: t.role_admin,
-      image: "https://i.imgur.com/T2LT1pB.png",
-      email: "admin@ballal.be",
-      color: "bg-guinea-red",
-      bio: "Président fondateur"
-    },
-    {
-      name: "Bah Ibrahim",
-      role: t.role_admin,
-      image: "https://i.imgur.com/l3UdDov.png",
-      email: "Ibrahim@ballal.be",
-      color: "bg-guinea-yellow",
-      bio: "Responsable des opérations"
-    },
-    {
-      name: "Kadiatou Sow",
-      role: t.role_admin_f,
-      image: "https://i.imgur.com/THTzMBW.png",
-      email: "admin@ballal.be",
-      color: "bg-guinea-green",
-      bio: "Secrétaire"
-    },
-    {
-      name: "Cissé, Abdoulaye",
-      role: t.role_admin,
-      image: "https://i.imgur.com/7FduSwY.png",
-      email: "admin@ballal.be",
-      color: "bg-ink",
-      bio: "Trésorier de Ballal ASBL"
-    },
-    {
-      name: "Francois Halleux",
-      role: "Conseiller",
-      image: "https://i.imgur.com/1qqkroP.png",
-      email: "Francois@ballal.be",
-      color: "bg-guinea-green",
-      bio: "Conseiller stratégique"
-    }
+    { name: "Thierno I. T. Diallo", role: t.role_admin, image: "https://i.imgur.com/T2LT1pB.png", email: "admin@ballal.be", color: "bg-guinea-red", bio: "Président" },
+    { name: "Bah Ibrahim", role: t.role_admin, image: "https://i.imgur.com/l3UdDov.png", email: "Ibrahim@ballal.be", color: "bg-guinea-yellow", bio: "Trésorier" },
+    { name: "François Halleux", role: t.role_admin, image: "https://i.imgur.com/1qqkroP.png", email: "Francois@ballal.be", color: "bg-guinea-green", bio: "Secrétaire" },
+    { name: "Kadiatou Sow", role: t.role_admin_f, image: "https://i.imgur.com/THTzMBW.png", email: "admin@ballal.be", color: "bg-ink", bio: "Administratrice honoraire", honorary: true },
+    { name: "Cissé Abdoulaye", role: t.role_admin, image: "https://i.imgur.com/7FduSwY.png", email: "admin@ballal.be", color: "bg-ink", bio: "Administrateur honoraire", honorary: true },
   ];
 
   return (
@@ -103,8 +69,51 @@ const TeamSection: React.FC<TeamSectionProps> = ({ language }) => {
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-5">
-          {teamMembers.map((member, index) => (
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 sm:gap-5 max-w-4xl mx-auto">
+{teamMembers.filter((m) => !m.honorary).map((member, index) => (
+            <motion.div
+              key={index}
+              custom={index}
+              variants={cardVariants}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, margin: '-30px' }}
+              className="bg-white rounded-[4px] overflow-hidden border border-ink/10 shadow-soft-sm hover:shadow-soft-lg transition-shadow duration-300 group flex flex-col"
+            >
+              <div className="relative aspect-[3/4] overflow-hidden bg-border-subtle">
+                <img
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  src={member.image}
+                  alt={member.name}
+                  loading="lazy"
+                />
+                <div className={`absolute bottom-0 left-0 right-0 h-[3px] ${member.color}`} aria-hidden="true"></div>
+              </div>
+
+              <div className="p-4 flex-grow flex flex-col justify-between">
+                <div>
+                  <h3 className="font-black text-body-sm text-ink leading-tight">{member.name}</h3>
+                  <p className="dateline text-[9px] text-ink-muted mt-1.5 normal-case tracking-[0.1em]">{member.bio}</p>
+                </div>
+
+                <div className="flex items-center justify-between pt-3 mt-3 border-t border-ink/10">
+                  <span className="dateline text-[8px] text-ink-muted normal-case tracking-[0.08em] truncate max-w-[110px]">
+                    {member.email}
+                  </span>
+                  <button
+                    onClick={() => handleCopyEmail(member.email!)}
+                    className="p-2 hover:bg-ink/[0.05] rounded-[3px] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-guinea-red/40"
+                    aria-label={`Copier l'adresse e-mail de ${member.name}`}
+                  >
+                    {copiedEmail === member.email ? <Check className="h-4 w-4 text-guinea-green" /> : <Mail className="h-4 w-4 text-ink-muted" />}
+                  </button>
+                </div>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+        <div className="mt-5 grid grid-cols-2 gap-4 sm:gap-5 max-w-[36rem] mx-auto">
+{teamMembers.filter((m) => m.honorary).map((member, index) => (
             <motion.div
               key={index}
               custom={index}

@@ -167,8 +167,41 @@ const HomePage: React.FC<HomePageProps> = ({ navigate, language }) => {
             className="mb-14"
           />
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-5">
-            {TEAM_MEMBERS.map((member, i) => (
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 sm:gap-5 max-w-4xl mx-auto">
+{TEAM_MEMBERS.filter((m) => !m.honorary).map((member, i) => (
+              <motion.div
+                key={member.name}
+                custom={i}
+                variants={cardVariants}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true, margin: '-30px' }}
+              >
+                <Card className="group overflow-hidden">
+                  <div className="relative aspect-[3/4] overflow-hidden bg-border-subtle">
+                    <img
+                      src={member.img}
+                      alt={member.name}
+                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      loading="lazy"
+                    />
+                    <div
+                      className="absolute bottom-0 left-0 right-0 h-[3px]"
+                      style={{ backgroundColor: member.accent }}
+                      aria-hidden="true"
+                    />
+                  </div>
+                  <div className="p-4">
+                    <p className="font-black text-body-sm text-ink leading-tight">{member.name}</p>
+                    <p className="dateline text-[9px] text-ink-muted mt-1.5 normal-case tracking-[0.1em]">{member.bio}</p>
+                  </div>
+                </Card>
+              </motion.div>
+            ))}
+          </div>
+
+          <div className="mt-5 grid grid-cols-2 gap-4 sm:gap-5 max-w-[36rem] mx-auto">
+{TEAM_MEMBERS.filter((m) => m.honorary).map((member, i) => (
               <motion.div
                 key={member.name}
                 custom={i}
